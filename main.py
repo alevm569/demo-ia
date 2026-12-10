@@ -16,3 +16,9 @@ def health():
 @app.post("/ask")
 def ask(p: Pregunta):
     return {"respuesta": f"Recibí: {p.texto}"}
+
+
+
+@app.get("/ask")
+def ask_get(texto: str):
+    return {"respuesta": f"Recibí: {texto}"}
