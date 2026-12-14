@@ -1,0 +1,55 @@
+# Entorno LOCAL. Las credenciales son solo para desarrollo.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: onboarding
+      POSTGRES_PASSWORD: onboarding
+      POSTGRES_DB: onboarding
+    ports:
+      - "5433:5432"   # 5433 en tu máquina para no chocar con otro Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U onboarding -d onboarding"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    user: "1000:1000"   # los logs en ./logs quedan a nombre de tu usuario
+    ports:
+      - "${API_PORT:-8080}:8080"   # API_PORT=8081 si el 8080 está ocupado
+    environment:
+      API_KEY: ${API_KEY:-clave-local-123}
+      API_KEY_ANALISTA: ${API_KEY_ANALISTA:-clave-analista-local}
+      API_KEY_SUPERVISOR: ${API_KEY_SUPERVISOR:-clave-supervisor-local}
+      DATABASE_URL: postgresql+psycopg://onboarding:onboarding@db:5432/onboarding
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}   # vacío = respuesta con plantilla
+      LOG_FILE: /app/logs/onboarding.jsonl
+    volumes:
+      - ./logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+
+  tests:
+    profiles: ["test"]
+    image: python:3.11-slim
+    working_dir: /src
+    volumes:
+      - .:/src
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      TEST_DATABASE_URL: postgresql+psycopg://onboarding:onboarding@db:5432/onboarding_test
+    command: >
+      sh -c "pip install -q --root-user-action=ignore -r requirements.txt -r requirements-dev.txt
+      && python -m pytest -q -p no:cacheprovider"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

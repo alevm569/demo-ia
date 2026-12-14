@@ -1,0 +1,104 @@
+{
+  "identidad": {
+    "umbral_confianza": 0.8,
+    "verificaciones": {
+      "formato_10_digitos": 0.4,
+      "provincia_valida": 0.3,
+      "digito_verificador": 0.3
+    }
+  },
+  "riesgo": {
+    "nivel_escala": "ALTO",
+    "orden_niveles": [
+      "BAJO",
+      "MEDIO",
+      "ALTO"
+    ],
+    "reglas": [
+      {
+        "regla": "lista_riesgos",
+        "nivel": "ALTO",
+        "cedulas": [
+          "1700000001"
+        ]
+      },
+      {
+        "regla": "confianza_baja",
+        "nivel": "MEDIO",
+        "confianza_menor_a": 0.9
+      },
+      {
+        "regla": "tipo_cliente",
+        "niveles": {
+          "personal": "BAJO",
+          "empresa": "MEDIO"
+        }
+      }
+    ]
+  },
+  "documentador": {
+    "documentos_por_riesgo": {
+      "BAJO": [
+        "cedula"
+      ],
+      "MEDIO": [
+        "cedula",
+        "planilla_servicios"
+      ],
+      "ALTO": [
+        "cedula",
+        "planilla_servicios",
+        "declaracion_fondos"
+      ]
+    },
+    "adicionales_por_tipo_cuenta": {
+      "ahorros": [],
+      "corriente": []
+    },
+    "catalogo": {
+      "cedula": {
+        "titulo": "Cédula de identidad",
+        "instrucciones": "Copia legible de ambos lados de tu cédula de identidad vigente."
+      },
+      "planilla_servicios": {
+        "titulo": "Planilla de servicios básicos",
+        "instrucciones": "Planilla de luz, agua o teléfono que muestre tu dirección actual."
+      },
+      "declaracion_fondos": {
+        "titulo": "Declaración de origen de fondos",
+        "instrucciones": "Documento firmado en el que indicas de dónde provienen los fondos que vas a depositar."
+      }
+    }
+  },
+  "respuesta": {
+    "plantillas": {
+      "completado": "Hola {nombre}, tu solicitud de cuenta {tipo_cuenta} está en proceso. Por favor envía: {documentos}.",
+      "en_revision": "Hola {nombre}, tu solicitud está en revisión. Te contactaremos pronto.",
+      "rechazado": "Hola {nombre}, no pudimos continuar con tu solicitud."
+    }
+  },
+  "escalamiento": {
+    "solucion_por_defecto": {
+      "identidad": "Verificar la identidad manualmente con el documento físico.",
+      "riesgo": "Revisión de cumplimiento con debida diligencia reforzada.",
+      "fallo": "Revisar el error en los logs y reintentar el paso.",
+      "permiso": "Revisar la configuración de permisos del agente."
+    }
+  },
+  "precedentes": {
+    "min_casos": 5,
+    "min_consistencia": 0.9,
+    "max_ejemplos": 3
+  },
+  "auto_resolucion": {
+    "decisiones_permitidas": [
+      "aprobar"
+    ],
+    "niveles_riesgo_excluidos": [
+      "ALTO"
+    ]
+  },
+  "recuperacion": {
+    "max_reanudaciones": 3
+  }
+}

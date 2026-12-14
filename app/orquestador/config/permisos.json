@@ -1,0 +1,38 @@
+{
+  "identidad": {
+    "habilitado": true,
+    "campos": [
+      "nombre",
+      "tipo_documento",
+      "numero_id"
+    ]
+  },
+  "riesgo": {
+    "habilitado": true,
+    "campos": [
+      "numero_id",
+      "tipo_cliente",
+      "tipo_cuenta",
+      "identidad.confianza"
+    ]
+  },
+  "documentador": {
+    "habilitado": true,
+    "campos": [
+      "tipo_cliente",
+      "tipo_cuenta",
+      "riesgo.nivel"
+    ]
+  },
+  "respuesta": {
+    "habilitado": true,
+    "campos": [
+      "nombre",
+      "tipo_cuenta",
+      "documentador.documentos",
+      "documentador.detalle_documentos",
+      "resultado",
+      "ejemplos_respuesta"
+    ]
+  }
+}

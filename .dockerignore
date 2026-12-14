@@ -1,0 +1,9 @@
+.git
+.env
+__pycache__
+tests/
+requirements-dev.txt
+.pytest_cache
+logs/
+.env.example
+.gitignore
